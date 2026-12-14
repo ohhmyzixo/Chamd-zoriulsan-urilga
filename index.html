@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Болзооны урилга - Бай онох тоглоом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 1. УРИЛГА ҮҮСГЭХ ХЭСЭГ -->
+    <div id="setupContainer" class="setup-container">
+        <h1>Болзооны урилга үүсгэх 💌</h1>
+        <p class="subtitle">Уулзах газар, цагаа бичээд урилгын холбоос үүсгээрэй</p>
+        
+        <div class="form-group">
+            <label for="setupPlace">📍 Хаана уулзах вэ?</label>
+            <input type="text" id="setupPlace" placeholder="Жишээ нь: Shangri-La Mall, 3 давхар кофе шоп">
+        </div>
+
+        <div class="form-group">
+            <label for="setupTime">⏰ Хэзээ уулзах вэ? (Өдөр, цаг)</label>
+            <input type="text" id="setupTime" placeholder="Жишээ нь: Бямба гарагт 16:00 цагт">
+        </div>
+
+        <button id="createLinkBtn" class="primary-btn">Урилгын холбоос үүсгэх ✨</button>
+
+        <div id="shareBox" class="share-box hidden">
+            <p class="share-title">Таны урилгын холбоос бэлэн боллоо!</p>
+            <div class="link-row">
+                <input type="text" id="shareUrl" readonly>
+                <button id="copyBtn" class="copy-btn">Хуулах</button>
+            </div>
+            <p class="hint">Энэ холбоосыг болзоонд урих хүндээ явуулаарай.</p>
+            <button id="previewGameBtn" class="secondary-btn">Тоглоомыг туршиж үзэх 🏹</button>
+        </div>
+    </div>
+
+    <!-- 2. ТОГЛООМЫН ХЭСЭГ (Утас болон Компьютерт таарна) -->
+    <div id="gameContainer" class="game-container hidden">
+        <div class="game-header">
+            <h1>3 байг оноод шагналаа аваарай! 🏹</h1>
+            <div class="stats-bar">
+                <span class="stat-badge">🎯 Оносон: <strong id="hitCount">0</strong> / 3</span>
+                <span class="stat-badge">🏹 Сум: <strong id="arrowCount">8</strong></span>
+            </div>
+        </div>
+        
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="500"></canvas>
+        </div>
+        
+        <p class="instruction">Утсан дээр хуруугаараа чирээд авч харвана уу (Компьютер дээр хулганаар товшино)</p>
+    </div>
+
+    <!-- Хожсон үед гарч ирэх цонх -->
+    <div id="winModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Танд баяр хүргэе! 🎉</h2>
+            <p>Та бүх 3 байг амжилттай онолоо!</p>
+            <button id="claimBtn" class="primary-btn">Та шагналаа авна уу</button>
+            
+            <div id="prizeSection" class="hidden">
+                <p class="date-invite">❤️ Та надтай 1 өдөр болзох эрхтэй боллоо! ❤️</p>
+                
+                <div class="date-ticket">
+                    <h3>✨ Болзооны урилга ✨</h3>
+                    <p><strong>📍 Газар:</strong> <span id="displayPlace"></span></p>
+                    <p><strong>⏰ Цаг:</strong> <span id="displayTime"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сум дууссан үед гарч ирэх цонх -->
+    <div id="loseModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Сум дууслаа! 😅</h2>
+            <p>Та <span id="finalHits">0</span>/3 бай онолоо. Дахин оролдоод үзээрэй!</p>
+            <button onclick="location.reload()" class="primary-btn">Дахин тоглох</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
